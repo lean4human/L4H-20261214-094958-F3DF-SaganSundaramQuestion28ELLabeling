@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-094958-F3DF-SaganSundaramQuestion28ELLabeling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "78a358fb5f55b75aa6db6b4a9f24e76c5a22217f9600c66d059eeee8a6e45c07",
+      "source": {
+        "revision": "91d77f4116f3fd5a54ac5e2190251a3fb375da70",
+        "path": "README.md",
+        "sha256": "29b4b4bd5c36a2d0157a0a45b64ab8586034a594f74976cc9f16df0fd0529f70",
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "Question 2.8 at the end of Section 2 on printed page eleven, also the eleventh PDF page.",
+        "prior_credit": "Sagan and Sundaram posed Question 2.8 and established CL-shellability through a recursive atom ordering in Theorem 2.7."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does $\\Omega_{dm}^{(d)}$ admit an EL-labeling for every integer $d\\geq 1$ and every integer $m\\geq 0$?",
+          "title": "EL-labeling of divisible ordered set partitions (Sagan and Sundaram, Question 2.8)",
+          "value": "The question asks for a common labeling of the cover edges across all intervals of each divisible ordered partition poset."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\geq 1$ 和每个整数 $m\\geq 0$，偏序 $\\Omega_{dm}^{(d)}$ 是否存在 EL 标号？",
+          "title": "可整除有序集合分拆偏序的 EL 标号（Sagan 与 Sundaram，Question 2.8）",
+          "value": "本题要求对每个可整除有序分拆偏序构造一套覆盖边标号，同时满足该偏序中所有区间的 EL 条件。"
+        }
+      }
+    }
+  }
 }
