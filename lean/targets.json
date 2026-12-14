@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "78a358fb5f55b75aa6db6b4a9f24e76c5a22217f9600c66d059eeee8a6e45c07",
-      "source": {
-        "revision": "91d77f4116f3fd5a54ac5e2190251a3fb375da70",
-        "path": "README.md",
-        "sha256": "29b4b4bd5c36a2d0157a0a45b64ab8586034a594f74976cc9f16df0fd0529f70",
-        "authors": [
-          "Bruce E. Sagan",
-          "Sheila Sundaram"
-        ],
-        "locator": "Question 2.8 at the end of Section 2 on printed page eleven, also the eleventh PDF page.",
-        "prior_credit": "Sagan and Sundaram posed Question 2.8 and established CL-shellability through a recursive atom ordering in Theorem 2.7."
-      },
       "reading": {
         "en": {
           "statement": "Does $\\Omega_{dm}^{(d)}$ admit an EL-labeling for every integer $d\\geq 1$ and every integer $m\\geq 0$?",
@@ -36,7 +23,44 @@
           "title": "可整除有序集合分拆偏序的 EL 标号（Sagan 与 Sundaram，Question 2.8）",
           "value": "本题要求对每个可整除有序分拆偏序构造一套覆盖边标号，同时满足该偏序中所有区间的 EL 条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m = 0 时新底是唯一元素，空标号与空链履行唯一闭区间条件。m = 1 时有底顶两元素及一条覆盖。d = 1 时整除不限制块大小，正底集上恢复置换多面体的面格。d ≥ 1、m = 2 时有二项式系数 C(2d,d) 个原子。",
+        "correspondence": {
+          "conclusion": "为整个偏序选取一个覆盖边到自然数的函数，随后在任意可比较端点的闭区间指定一条饱和递增边链，排除其他递增链，并严格逐一比较其标签序列的字典序。",
+          "correspondence": "前缀切口的互逆还原把原位相邻合并转为单切口删除，给出带新底的原偏序同构。该同构传递覆盖、区间与饱和链。有限标签像按大小编号保持所有比较，且逐项次序等价把原问传递到 wishpool_target_prop。",
+          "definitions": "对正底集，把分拆送至非空真前缀并集组成的嵌套有限集合。将切口按包含排序，补空集与整集，相邻作差即还原有序的非空块。使用 i ↦ i+1 识别 Fin n 和论文的从一到 n。",
+          "hypotheses": "冻结式对自然数 d、m 全称量化并要求 0 < d。正底集的非空性由 nonemptyGround 编码，d 整除 n 由 n = dm 保证，端点和切口的整除性质共同使每一个相邻差均为 d 的倍数。",
+          "reviewer": "site-review-0hwXmAZrYUIGeEvXk9BNPzWZR38X7R0RNe9VwNxUYO4",
+          "scope": "中文登记、英文登记及 README 数学题面一致。第 1 节定义、第 2 节范围、问题 2.8、定理 2.7 的题源和归功均已核对。冻结式针对每块大小被 d 整除的有序分拆。",
+          "source_statement": "固定 PDF 第 11 页的原问是“Does Ω have an EL-labeling?”，其中 Ω 的上标是 d，下标是 dm。第 4 页规定 d ≥ 1、n ≥ 0 且 d 整除 n。"
+        },
+        "dependencies": "冻结的 4279a5fba4560ce97da80aec773c1389ed171913 上游声明 SaganSundaram.question_2_5_exact 是两个有序与无序分拆 Möbius 数公式的蕴含等价。论文的式 (10) 提供切口模型，第 2.7 定理提供递归原子排序与 CL 可壳性。就已检查的 Rossi 第 10.3 节两个 Lean 目标而言，首个结论给出不可约原子集的基数谱，另一个给出前缀距离的 Hamming 嵌入维数，它们均无本题所需的覆盖边标号证书。\n\n这一论证覆盖所有 d ≥ 1 和 m ≥ 0。m = 0 只需空标号和空链，m = 1 只需一条底顶边，d = 1 时原子词就是排列。对六组参数独立枚举共 1052 个区间，包含零底集、单边、多切口及多原子情形，并逐条检验唯一严格递增和严格字典序最小。全参数结论依据上述论证。\n\n固定文献条目指向 Giovanni Rossi 的 arXiv:2611.25741v1 第 8 节。本席对固定链接的读取因 DNS 失败，未能独立核定该节的结论、参数范围、构造关系和优先权。公开引用保留已核验的原题归功及历史版本日期。",
+        "domains": "偏序元素由 Fin n 的有限子集构成的切口链加新底构成，覆盖与饱和链均在该偏序内。每个参数实例的边集有限，有限线序标签像可保序编码进自然数。",
+        "evidence": {
+          "audit_sha256": "c47e1137152a230563c4faf62049d7d94ca3d46c156975c5849105cacb0ec30c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1652a8f264782337d868af7368d50914c57c9f9299f72dc5f4802bdf4e3e6d3d"
+        },
+        "nonvacuity": "正底集存在空切口表示的单块顶，m ≥ 2 时存在多个由 d 元块组成的原子。m ≥ 3 时还有包含两种以上合并顺序的真区间。唯一递增与字典序要求因此确有竞争链需要检验。",
+        "preparer": "site-publication-91d77f4116f3fd5a54ac5e2190251a3fb375da70",
+        "reviewer": "site-review-0hwXmAZrYUIGeEvXk9BNPzWZR38X7R0RNe9VwNxUYO4",
+        "source_sha256": "29b4b4bd5c36a2d0157a0a45b64ab8586034a594f74976cc9f16df0fd0529f70",
+        "target_digest": "78a358fb5f55b75aa6db6b4a9f24e76c5a22217f9600c66d059eeee8a6e45c07"
+      },
+      "source": {
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "Question 2.8 at the end of Section 2 on printed page eleven, also the eleventh PDF page.",
+        "path": "README.md",
+        "prior_credit": "Sagan and Sundaram posed Question 2.8 and established CL-shellability through a recursive atom ordering in Theorem 2.7.",
+        "revision": "91d77f4116f3fd5a54ac5e2190251a3fb375da70",
+        "sha256": "29b4b4bd5c36a2d0157a0a45b64ab8586034a594f74976cc9f16df0fd0529f70"
+      },
+      "state": "ready",
+      "target_digest": "78a358fb5f55b75aa6db6b4a9f24e76c5a22217f9600c66d059eeee8a6e45c07"
     }
   }
 }
